@@ -1,0 +1,32 @@
+# Python virtual environments (prevents 10k+ untracked package files)
+.venv/
+venv/
+env/
+ENV/
+
+# Python bytecode & build artifacts
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+build/
+dist/
+*.egg-info/
+
+# Jupyter & testing caches
+.ipynb_checkpoints/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# Streamlit & local environment secrets
+.streamlit/secrets.toml
+.env
+.env.local
+
+# IDE & OS clutter
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db

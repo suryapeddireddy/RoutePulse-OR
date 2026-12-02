@@ -1,0 +1,5 @@
+ortools
+numpy
+pandas
+plotly
+streamlit
