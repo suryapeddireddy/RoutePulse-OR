@@ -28,6 +28,182 @@ st.set_page_config(
 )
 
 
+st.markdown(
+    """
+    <style>
+    :root {
+        --routepulse-blue: #0F62FE;
+        --routepulse-blue-dark: #0B4DBB;
+        --routepulse-ink: #161616;
+        --routepulse-muted: #525252;
+        --routepulse-border: #E0E5EC;
+        --routepulse-surface: #F4F7FB;
+    }
+
+    .block-container {
+        max-width: 1500px;
+        padding-top: 1.25rem;
+        padding-bottom: 3rem;
+    }
+
+    [data-testid="stAppViewContainer"] {
+        background: linear-gradient(180deg, #F7F9FC 0%, #FFFFFF 260px);
+    }
+
+    [data-testid="stSidebar"] {
+        background: #FFFFFF;
+        border-right: 1px solid var(--routepulse-border);
+    }
+
+    [data-testid="stSidebar"] > div:first-child {
+        padding-top: 1.25rem;
+    }
+
+    [data-testid="stSidebar"] [data-testid="stMarkdownContainer"] h2,
+    [data-testid="stSidebar"] [data-testid="stMarkdownContainer"] h3 {
+        color: var(--routepulse-ink);
+    }
+
+    [data-testid="stMetric"] {
+        background: #FFFFFF;
+        border: 1px solid var(--routepulse-border);
+        border-radius: 14px;
+        padding: 18px 18px 16px;
+        box-shadow: 0 4px 16px rgba(22, 22, 22, 0.05);
+        min-height: 132px;
+    }
+
+    [data-testid="stMetricLabel"] {
+        color: var(--routepulse-muted);
+        font-size: 0.82rem;
+        font-weight: 700;
+        letter-spacing: 0.02em;
+        line-height: 1.25;
+        text-transform: uppercase;
+    }
+
+    [data-testid="stMetricValue"] {
+        color: var(--routepulse-ink);
+        font-size: 1.75rem;
+        font-weight: 750;
+    }
+
+    [data-testid="stMetricDelta"] {
+        font-weight: 650;
+    }
+
+    .stTabs [data-baseweb="tab-list"] {
+        gap: 8px;
+        border-bottom: 1px solid var(--routepulse-border);
+    }
+
+    .stTabs [data-baseweb="tab"] {
+        border-radius: 8px 8px 0 0;
+        padding: 10px 16px;
+        color: var(--routepulse-muted);
+        font-weight: 700;
+    }
+
+    .stTabs [aria-selected="true"] {
+        color: var(--routepulse-blue-dark);
+        border-bottom-color: var(--routepulse-blue);
+    }
+
+    .stDataFrame {
+        border: 1px solid var(--routepulse-border);
+        border-radius: 12px;
+        overflow: hidden;
+    }
+
+    .brand-header {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 24px;
+        margin: 0 0 18px;
+        padding: 20px 22px;
+        border: 1px solid #D7E2F5;
+        border-radius: 16px;
+        background:
+            radial-gradient(circle at 92% 12%, rgba(15, 98, 254, 0.12), transparent 28%),
+            linear-gradient(135deg, #FFFFFF 0%, #F2F6FF 100%);
+        box-shadow: 0 8px 24px rgba(15, 98, 254, 0.06);
+    }
+
+    .brand-kicker {
+        color: var(--routepulse-blue-dark);
+        font-size: 0.72rem;
+        font-weight: 800;
+        letter-spacing: 0.12em;
+        margin-bottom: 5px;
+        text-transform: uppercase;
+    }
+
+    .brand-title {
+        color: var(--routepulse-ink);
+        font-size: clamp(1.55rem, 2.5vw, 2.25rem);
+        font-weight: 800;
+        line-height: 1.12;
+        margin: 0;
+    }
+
+    .brand-subtitle {
+        color: var(--routepulse-muted);
+        font-size: 0.92rem;
+        margin: 8px 0 0;
+        max-width: 780px;
+    }
+
+    .brand-status {
+        flex: 0 0 auto;
+        border: 1px solid #C4D7FF;
+        border-radius: 999px;
+        background: #FFFFFF;
+        color: var(--routepulse-blue-dark);
+        font-size: 0.78rem;
+        font-weight: 800;
+        padding: 8px 12px;
+        white-space: nowrap;
+    }
+
+    .brand-status::before {
+        content: "";
+        display: inline-block;
+        width: 8px;
+        height: 8px;
+        margin-right: 7px;
+        border-radius: 50%;
+        background: #198038;
+        box-shadow: 0 0 0 3px #DEF2E6;
+    }
+
+    @media (max-width: 900px) {
+        .block-container {
+            padding-left: 1rem;
+            padding-right: 1rem;
+        }
+
+        .brand-header {
+            align-items: flex-start;
+            flex-direction: column;
+            padding: 17px;
+        }
+
+        [data-testid="stMetric"] {
+            min-height: 118px;
+            padding: 14px;
+        }
+
+        [data-testid="stMetricValue"] {
+            font-size: 1.45rem;
+        }
+    }
+    </style>
+    """,
+    unsafe_allow_html=True,
+)
+
+
 @st.cache_data(show_spinner=False)
 def build_instance(
     n_customers: int,
@@ -296,11 +472,21 @@ def build_vehicle_table(result: Dict) -> pd.DataFrame:
     return pd.DataFrame(rows)
 
 
-st.title("RoutePulse-OR — Capacitated Fleet Routing & Dynamic Dispatch Optimizer")
-st.caption(
-    "Operations Research decision-support engine solving the Capacitated Vehicle Routing "
-    "Problem with Time Windows (CVRPTW) via Google OR-Tools Guided Local Search vs. "
-    "Nearest-Neighbor Greedy Dispatch."
+st.markdown(
+    """
+    <div class="brand-header">
+      <div>
+        <div class="brand-kicker">Operations Intelligence</div>
+        <h1 class="brand-title">RoutePulse-OR</h1>
+        <p class="brand-subtitle">
+          Capacitated fleet routing and dynamic dispatch optimizer
+          for CVRPTW planning and rush-order simulation.
+        </p>
+      </div>
+      <div class="brand-status">OR-Tools Optimizer Ready</div>
+    </div>
+    """,
+    unsafe_allow_html=True,
 )
 
 with st.sidebar:
